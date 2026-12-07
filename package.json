@@ -1,6 +1,6 @@
 {
   "name": "kxco-pq",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Post-quantum security for institutions in one install: identity, HSM key custody, tamper-evident audit, document attestation, encrypted channels, file encryption, webhook signing and AI agent identity, on NIST FIPS 203 and 204.",
   "keywords": [
     "post-quantum",
@@ -74,10 +74,10 @@
     "kxco-pq-chain": "^2.4.2",
     "kxco-pq-sdk": "^2.4.2",
     "kxco-pq-tls": "^2.0.1",
-    "kxco-pq-vault": "^2.0.1",
+    "kxco-pq-vault": "^2.1.0",
     "kxco-post-quantum-webhook": "^1.4.1",
     "kxco-pq-network": "^1.2.1",
-    "kxco-post-quantum": "^1.13.0"
+    "kxco-post-quantum": "^1.14.0"
   },
   "scripts": {
     "test": "node --test test/stack.test.js test/property.test.js",
