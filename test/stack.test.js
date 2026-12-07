@@ -142,7 +142,8 @@ test('the MLKEM1024-P384 hybrid is re-exported, and the vault functions here han
   const recipient = m.encodePublicKey(kem.publicKey)
   assert.ok(recipient.startsWith('kxcoh1'))
   assert.deepEqual(Buffer.from(m.decodePublicKey(recipient)), Buffer.from(kem.publicKey))
-  // Control: the same key under the ML-KEM prefix is refused.
+  // Control: the prefix is inside the checksum, so the string with its prefix
+  // changed to the ML-KEM one is refused.
   assert.throws(() => m.decodePublicKey('kxco1' + recipient.slice('kxcoh1'.length)), m.KxcoVaultError)
 })
 
