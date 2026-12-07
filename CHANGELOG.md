@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 (2026-12-07)
+
+**The MLKEM1024-P384 hybrid.** `mlKem1024P384`, ML-KEM-1024 with P-384 through the combiner of draft-irtf-cfrg-concrete-hybrid-kems-04, is re-exported from `kxco-post-quantum` 1.14.0, and the vault functions re-exported here handle hybrid keys from `kxco-pq-vault` 2.1.0. The hybrid holds if either half holds against a classical attacker. It does not protect against a quantum computer that breaks ML-KEM-1024, because that machine also breaks P-384. Nothing existing changes.
+
+- `kxco-post-quantum` dependency floor moves from `^1.13.0` to `^1.14.0`.
+- `kxco-pq-vault` dependency floor moves from `^2.0.1` to `^2.1.0`.
+- `test/stack.test.js` checks the re-export, a hybrid round trip, and a `kxcoh1` recipient string through the vault functions.
+- The README and ASSESSMENT.md name the hybrid.
+
 ## 3.0.1 (2026-10-29)
 
 Dependencies and documentation. No source file changed and the API is the same.

@@ -125,6 +125,27 @@ test('ML-DSA-87 and ML-KEM-1024 are re-exported from kxco-post-quantum', async (
   assert.deepEqual(m.mlKem1024.decapsulate(ciphertext, kem.secretKey), sharedSecret)
 })
 
+// The MLKEM1024-P384 hybrid comes through as kxco-post-quantum's own module, and
+// the vault functions re-exported here handle a hybrid key, which needs
+// kxco-pq-vault 2.1.0 or later.
+test('the MLKEM1024-P384 hybrid is re-exported, and the vault functions here handle its keys', async () => {
+  const m = await import('../src/index.js')
+  const pq = await import('kxco-post-quantum')
+  assert.equal(m.mlKem1024P384, pq.mlKem1024P384)
+
+  const kem = m.mlKem1024P384.keypairFromMaster(Buffer.alloc(32, 6))
+  assert.equal(kem.publicKey.length, 1665)
+  const { ciphertext, sharedSecret } = m.mlKem1024P384.encapsulate(kem.publicKey)
+  assert.equal(ciphertext.length, 1665)
+  assert.deepEqual(m.mlKem1024P384.decapsulate(ciphertext, kem.secretKey), sharedSecret)
+
+  const recipient = m.encodePublicKey(kem.publicKey)
+  assert.ok(recipient.startsWith('kxcoh1'))
+  assert.deepEqual(Buffer.from(m.decodePublicKey(recipient)), Buffer.from(kem.publicKey))
+  // Control: the same key under the ML-KEM prefix is refused.
+  assert.throws(() => m.decodePublicKey('kxco1' + recipient.slice('kxcoh1'.length)), m.KxcoVaultError)
+})
+
 // The three modes, end to end through the meta package: a signature-mode
 // envelope verifies offline, and the same envelope fails anchored because it
 // carries no anchor.
