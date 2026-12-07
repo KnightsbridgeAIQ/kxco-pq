@@ -24,7 +24,10 @@ export {
 // ML-DSA-87 and ML-KEM-1024, the kxco-post-quantum modules. ML-DSA-87 is the
 // set for a new signing key. mlDsa and mlKem above are ML-DSA-65 and
 // ML-KEM-768, so every existing ML-DSA-65 key and signature keeps working.
-export { mlDsa87, mlKem1024 } from 'kxco-post-quantum'
+// mlKem1024P384 is the MLKEM1024-P384 hybrid, ML-KEM-1024 with P-384: it holds
+// if either half holds against a classical attacker, and against a quantum
+// attacker it rests on ML-KEM-1024 alone. kxco-pq-vault 2.1.0 keys use it.
+export { mlDsa87, mlKem1024, mlKem1024P384 } from 'kxco-post-quantum'
 
 // ── Encrypted channels ────────────────────────────────────────────────────
 export {
