@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.0 (2026-12-20)
+
+**The kxco-pq-tls error codes, and the 2.1 and 2.2 options.** `kxco-pq-tls` moves to 2.2.0, so the `wrapStream` and `wrapWebSocket` re-exported here take its `keyUsageLimit` option (2.1.0: a connection stops at the AES-GCM usage limit before it is passed) and its `bindTranscript` option (2.2.0: session keys bound to both hellos, off by default). The four error codes callers test `KxcoPqTlsError.code` against are now re-exported beside it: `ERR_HANDSHAKE_TIMEOUT`, `ERR_RESPONDER_CANNOT_READ_ML_KEM_1024`, `ERR_RESPONDER_CANNOT_BIND_TRANSCRIPT` and `ERR_KEY_USAGE_LIMIT`. Nothing existing changes.
+
+- `kxco-pq-tls` dependency floor moves from `^2.0.1` to `^2.2.0`.
+- `kxco-post-quantum` dependency floor moves from `^1.14.0` to `^1.15.0`, the current release. It pins `@noble/post-quantum` 0.8.0, and its own `verify` functions still return false on a signature of the wrong length.
+- `test/stack.test.js` checks the four codes against their values.
+- The README table row for `kxco-pq-tls` says the four codes are re-exported.
+- Development dependency fast-check 4.11.0 to 4.11.1.
+
 ## 3.1.0 (2026-12-07)
 
 **The MLKEM1024-P384 hybrid.** `mlKem1024P384`, ML-KEM-1024 with P-384 through the combiner of draft-irtf-cfrg-concrete-hybrid-kems-04, is re-exported from `kxco-post-quantum` 1.14.0, and the vault functions re-exported here handle hybrid keys from `kxco-pq-vault` 2.1.0. The hybrid holds if either half holds against a classical attacker. It does not protect against a quantum computer that breaks ML-KEM-1024, because that machine also breaks P-384. Nothing existing changes.
