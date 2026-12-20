@@ -37,6 +37,10 @@ export {
   initiatorHandshake,
   responderHandshake,
   KxcoPqTlsError,
+  ERR_HANDSHAKE_TIMEOUT,
+  ERR_RESPONDER_CANNOT_READ_ML_KEM_1024,
+  ERR_RESPONDER_CANNOT_BIND_TRANSCRIPT,
+  ERR_KEY_USAGE_LIMIT,
 } from 'kxco-pq-tls'
 
 // ── File / envelope encryption ────────────────────────────────────────────
