@@ -10,6 +10,7 @@ import {
   mlDsa, mlKem, fingerprint,
   // TLS
   wrapStream, initiatorHandshake, responderHandshake,
+  ERR_KEY_USAGE_LIMIT, ERR_RESPONDER_CANNOT_BIND_TRANSCRIPT, ERR_HANDSHAKE_TIMEOUT, ERR_RESPONDER_CANNOT_READ_ML_KEM_1024,
   // Vault
   encryptPayload, decryptPayload, generateDek, generateNonce,
   // Webhook
@@ -28,6 +29,10 @@ test('all top-level exports are defined', () => {
   assert.equal(typeof mlKem, 'object')
   assert.equal(typeof fingerprint, 'function')
   assert.equal(typeof wrapStream, 'function')
+  assert.equal(ERR_KEY_USAGE_LIMIT, 'ERR_KXCO_PQ_TLS_KEY_USAGE_LIMIT')
+  assert.equal(ERR_RESPONDER_CANNOT_BIND_TRANSCRIPT, 'ERR_KXCO_PQ_TLS_RESPONDER_CANNOT_BIND_TRANSCRIPT')
+  assert.equal(ERR_HANDSHAKE_TIMEOUT, 'ERR_KXCO_PQ_TLS_HANDSHAKE_TIMEOUT')
+  assert.equal(ERR_RESPONDER_CANNOT_READ_ML_KEM_1024, 'ERR_KXCO_PQ_TLS_RESPONDER_CANNOT_READ_ML_KEM_1024')
   assert.equal(typeof initiatorHandshake, 'function')
   assert.equal(typeof responderHandshake, 'function')
   assert.equal(typeof encryptPayload, 'function')
