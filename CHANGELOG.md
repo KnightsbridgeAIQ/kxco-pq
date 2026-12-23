@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.1 (2026-12-23)
+
+Dependencies. No change to the API or its behaviour.
+
+- **Every floor moves to today's releases.** `kxco-post-quantum` `^1.16.2` (1.16.1 refuses to sign with a `pqKid` that is not its key's fingerprint; 1.16.2 takes `@noble/post-quantum` 0.8.1 through the NIST ACVP gate), `kxco-post-quantum-webhook` `^1.5.2`, `kxco-pq-agent` `^1.4.3`, `kxco-pq-chain` `^2.4.4`, `kxco-pq-network` `^1.2.3`, `kxco-pq-sdk` `^2.4.4`, `kxco-pq-tls` `^2.2.2` and `kxco-pq-vault` `^2.1.2`. An install of the full stack now holds one version of every KXCO package and of every noble package, each the current release, and `npm audit` reports none.
+- **`fast-check` 4.11.1 to 5.0.1 (development only).** In 5.0, `fc.assert` returns a promise and the default export is gone. `test/property.test.js` now imports the namespace and awaits every assertion; without that, a property that failed would have passed unnoticed. The harness self-test, which requires a false property to fail, now awaits the rejection.
+- **CI.** `github/codeql-action/upload-sarif` moves to its current pinned commit.
+
 ## 3.2.0 (2026-12-20)
 
 **The kxco-pq-tls error codes, and the 2.1 and 2.2 options.** `kxco-pq-tls` moves to 2.2.0, so the `wrapStream` and `wrapWebSocket` re-exported here take its `keyUsageLimit` option (2.1.0: a connection stops at the AES-GCM usage limit before it is passed) and its `bindTranscript` option (2.2.0: session keys bound to both hellos, off by default). The four error codes callers test `KxcoPqTlsError.code` against are now re-exported beside it: `ERR_HANDSHAKE_TIMEOUT`, `ERR_RESPONDER_CANNOT_READ_ML_KEM_1024`, `ERR_RESPONDER_CANNOT_BIND_TRANSCRIPT` and `ERR_KEY_USAGE_LIMIT`. Nothing existing changes.

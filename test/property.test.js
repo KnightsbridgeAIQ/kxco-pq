@@ -16,7 +16,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import {
   attest, verify, verifyAsync, FAILURE, mlDsa, mlKem, fingerprint,
   encryptPayload, decryptPayload, generateDek, generateNonce, computeKid, wrapDek, unwrapDek,
@@ -56,8 +56,8 @@ async function throwsVaultError(fn) {
   }
 }
 
-test('the harness fails a property that is false', () => {
-  assert.throws(() => fc.assert(fc.property(fc.integer(), (n) => n + 1 === n), { numRuns: 10 }))
+test('the harness fails a property that is false', async () => {
+  await assert.rejects(fc.assert(fc.property(fc.integer(), (n) => n + 1 === n), { numRuns: 10 }))
 })
 
 // ── attestation ─────────────────────────────────────────────────────────────
@@ -92,8 +92,8 @@ const key32 = fc.uint8Array({ minLength: 32, maxLength: 32 }).map((b) => Buffer.
 const nonce12 = fc.uint8Array({ minLength: 12, maxLength: 12 }).map((b) => Buffer.from(b))
 const bytes = (max) => fc.uint8Array({ maxLength: max }).map((b) => Buffer.from(b))
 
-test('vault: encryptPayload then decryptPayload returns the plaintext for any key, nonce, associated data and plaintext', () => {
-  fc.assert(fc.property(key32, nonce12, bytes(64), bytes(2048), (dek, nonce, ad, plaintext) => {
+test('vault: encryptPayload then decryptPayload returns the plaintext for any key, nonce, associated data and plaintext', async () => {
+  await fc.assert(fc.property(key32, nonce12, bytes(64), bytes(2048), (dek, nonce, ad, plaintext) => {
     const sealed = encryptPayload(dek, nonce, ad, plaintext)
     return sealed.length === plaintext.length + 16 && same(decryptPayload(dek, nonce, ad, sealed), plaintext)
   }), { numRuns: 300 })
@@ -160,7 +160,7 @@ test('vault: an envelope sealed to any set of recipients opens for each of them,
   }), RUNS)
 })
 
-test('vault: the header and envelope parsers fail closed on arbitrary input, with KxcoVaultError or a parsed header', () => {
+test('vault: the header and envelope parsers fail closed on arbitrary input, with KxcoVaultError or a parsed header', async () => {
   const line = fc.oneof(
     fc.constant('KXCO-VAULT/1.0'),
     fc.constant('algorithm: ml-kem-768+aes-256-gcm'),
@@ -182,7 +182,7 @@ test('vault: the header and envelope parsers fail closed on arbitrary input, wit
       return err instanceof KxcoVaultError
     }
   }
-  fc.assert(fc.property(text, envelope, (t, e) => failsClosed(() => parseHeaderText(t)) && failsClosed(() => parseEnvelope(e))), { numRuns: 500 })
+  await fc.assert(fc.property(text, envelope, (t, e) => failsClosed(() => parseHeaderText(t)) && failsClosed(() => parseEnvelope(e))), { numRuns: 500 })
 })
 
 test('vault: recipient strings round-trip any ML-KEM-768 public key; other lengths and any one character changed are refused with KxcoVaultError', async () => {
