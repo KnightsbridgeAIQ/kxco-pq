@@ -10,6 +10,7 @@
 [![node](https://img.shields.io/node/v/kxco-pq.svg)](https://nodejs.org)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![CI](https://github.com/KnightsbridgeAIQ/kxco-pq/actions/workflows/ci.yml/badge.svg)](https://github.com/KnightsbridgeAIQ/kxco-pq/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18599/badge)](https://www.bestpractices.dev/projects/18599)
 
 ```sh
 npm install kxco-pq
