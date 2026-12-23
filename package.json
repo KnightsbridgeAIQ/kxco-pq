@@ -70,18 +70,19 @@
     "node": ">=22.12"
   },
   "dependencies": {
+    "kxco-post-quantum": "^1.16.2",
+    "kxco-post-quantum-webhook": "^1.5.2",
     "kxco-pq-agent": "^1.4.3",
     "kxco-pq-chain": "^2.4.4",
+    "kxco-pq-network": "^1.2.3",
     "kxco-pq-sdk": "^2.4.4",
     "kxco-pq-tls": "^2.2.2",
-    "kxco-pq-vault": "^2.1.2",
-    "kxco-post-quantum-webhook": "^1.5.2",
-    "kxco-pq-network": "^1.2.3",
-    "kxco-post-quantum": "^1.16.2"
+    "kxco-pq-vault": "^2.1.2"
   },
   "scripts": {
     "test": "node --test test/stack.test.js test/property.test.js",
-    "evidence": "node scripts/build-evidence.mjs"
+    "evidence": "node scripts/build-evidence.mjs",
+    "lint": "eslint ."
   },
   "funding": "https://kxco.ai",
   "publishConfig": {
@@ -89,6 +90,9 @@
     "access": "public"
   },
   "devDependencies": {
-    "fast-check": "5.0.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "fast-check": "5.0.1",
+    "globals": "^17.15.1"
   }
 }
